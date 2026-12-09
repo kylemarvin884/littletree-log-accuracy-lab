@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Offline log2 accuracy and speed benchmark with a high-precision Decimal reference, reproducible JSON, and a self-contained HTML report.">
+<title>Log Accuracy Lab — offline log2 benchmark</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Offline numerical benchmark</p>
+      <h1>Log Accuracy Lab</h1>
+      <p class="subtitle">对数算法精度与速度基准台</p>
+      <p class="lede">Measure three log2 implementations against one 60-digit
+      decimal reference. Get worst-case error, ULP distance, near-one behavior,
+      and same-machine speed evidence in seconds — with a hash you can archive.</p>
+      <p class="actions">
+        <a class="button" href="sample-report.html">Open the sample report</a>
+        <a class="button secondary" href="#quickstart">Quickstart</a>
+      </p>
+      <ul class="pills" aria-label="Project properties">
+        <li>Python 3.11+</li>
+        <li>Standard library only</li>
+        <li>No network</li>
+        <li>MIT</li>
+      </ul>
+    </div>
+    <figure class="diagram">
+      <svg viewBox="0 0 440 320" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">Benchmark data flow</title>
+        <desc id="diagram-desc">Three log2 algorithms feed the same deterministic inputs and metrics. A Decimal reference supplies truth. Results become reproducible JSON and a self-contained HTML report.</desc>
+        <rect class="box" x="18" y="18" width="176" height="64" rx="12"></rect>
+        <text class="box-title" x="106" y="45" text-anchor="middle">atanh series</text>
+        <text class="box-note" x="106" y="65" text-anchor="middle">centered, 18 terms</text>
+        <rect class="box" x="18" y="102" width="176" height="64" rx="12"></rect>
+        <text class="box-title" x="106" y="129" text-anchor="middle">multiplicative CORDIC</text>
+        <text class="box-note" x="106" y="149" text-anchor="middle">double-double state</text>
+        <rect class="box" x="18" y="186" width="176" height="64" rx="12"></rect>
+        <text class="box-title" x="106" y="213" text-anchor="middle">table interpolation</text>
+        <text class="box-note" x="106" y="233" text-anchor="middle">256 intervals</text>
+        <rect class="box accent" x="248" y="102" width="174" height="64" rx="12"></rect>
+        <text class="box-title" x="335" y="129" text-anchor="middle">same metrics</text>
+        <text class="box-note" x="335" y="149" text-anchor="middle">abs · ULP · near one</text>
+        <path class="arrow" d="M194 50 H221 V134 H248"></path>
+        <path class="arrow" d="M194 134 H248"></path>
+        <path class="arrow" d="M194 218 H221 V134 H248"></path>
+        <rect class="box reference" x="248" y="18" width="174" height="64" rx="12"></rect>
+        <text class="box-title" x="335" y="45" text-anchor="middle">Decimal reference</text>
+        <text class="box-note" x="335" y="65" text-anchor="middle">60 significant digits</text>
+        <path class="arrow" d="M335 82 V102"></path>
+        <rect class="box output" x="120" y="266" width="302" height="40" rx="12"></rect>
+        <text class="box-title" x="271" y="291" text-anchor="middle">JSON digest + offline HTML report</text>
+        <path class="arrow" d="M335 166 V266"></path>
+      </svg>
+      <figcaption>One input suite, one reference, three independent kernels.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section aria-labelledby="why-heading">
+    <h2 id="why-heading">Why another floating-point benchmark?</h2>
+    <p>A few friendly inputs cannot show a worst case. Relative error becomes
+    misleading as <code>x</code> approaches one. Ported math kernels are often
+    compared without the same inputs, the same high-precision truth, or the same
+    report format. Log Accuracy Lab freezes all three so a numerical regression
+    becomes a hash comparison instead of a visual guess.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Independent truth</h3>
+        <p>A 60-digit <code>decimal.Decimal</code> logarithm and a correctly rounded
+        double. The platform <code>math.log2</code> is never treated as truth.</p>
+      </article>
+      <article class="card">
+        <h3>Mechanism-aware criteria</h3>
+        <p>ULP distance for the relative series, reduced absolute error for
+        CORDIC and table interpolation, and an absolute budget near one.</p>
+      </article>
+      <article class="card">
+        <h3>Reproducible evidence</h3>
+        <p>Canonical JSON with per-sample results and an error-only SHA-256.
+        Wall-clock timing is reported separately.</p>
+      </article>
+      <article class="card">
+        <h3>Truly offline report</h3>
+        <p>Inline CSS and SVG, no scripts, fonts, images, or trackers. Open it
+        directly from disk or publish it on a static host.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="thresholds-heading">
+    <h2 id="thresholds-heading">Declared thresholds</h2>
+    <p>These limits are fixed in source before implementation and pinned by the
+    test suite. The report shows both reduced and full error, so a favorable
+    primary metric cannot hide a weakness.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Accuracy contract for the three implementations</caption>
+        <thead>
+          <tr><th scope="col">Algorithm</th><th scope="col">Primary metric</th><th scope="col" class="num">Limit</th><th scope="col">Secondary budget</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>series</code></td><td>worst non-near-one ULP</td><td class="num">8</td><td>near-one abs ≤ 1e-15</td></tr>
+          <tr><td><code>cordic</code></td><td>worst reduced absolute error</td><td class="num">1e-15</td><td>—</td></tr>
+          <tr><td><code>table</code></td><td>worst reduced absolute error</td><td class="num">4e-6</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="quickstart" aria-labelledby="quickstart-heading">
+    <h2 id="quickstart-heading">Quickstart</h2>
+    <p>Clone the repository, install it, and generate a report without any
+    service, key, or network access at benchmark time.</p>
+    <pre><code>python -m pip install -e ".[dev]"
+python -m pytest
+python -m loglab run --suite random --limit 2000 --json results.json --html report.html</code></pre>
+    <p>Prefer a fast smoke run?</p>
+    <pre><code>python -m loglab run --suite edge --bench-repeats 0 --html report.html</code></pre>
+    <p>The CLI exits <code>0</code> when every selected criterion passes,
+    <code>1</code> when a threshold fails, and <code>2</code> for usage or write
+    errors. JSON output is deterministic for the same suite, seed, limit, and
+    implementation.</p>
+  </section>
+
+  <section aria-labelledby="suites-heading">
+    <h2 id="suites-heading">Deterministic input suites</h2>
+    <div class="columns">
+      <div>
+        <h3>edge</h3>
+        <p>33 fixed values: smallest subnormal, smallest normal, next-to-one and
+        next-to-two doubles, powers of two, and the largest finite double.</p>
+      </div>
+      <div>
+        <h3>per-exponent</h3>
+        <p>One exact power of two for every exponent from −1074 through 1023:
+        2,098 samples that exercise every binary exponent.</p>
+      </div>
+      <div>
+        <h3>random</h3>
+        <p>A seeded generator over the full finite exponent range, with regular
+        near-one coverage. The same seed and limit always produce the same
+        inputs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sample-heading">
+    <h2 id="sample-heading">See the evidence</h2>
+    <p>The committed <a href="sample-report.html">sample report</a> is a complete,
+    self-contained result document generated by the CLI. It includes a ULP
+    histogram, sampled error-versus-magnitude scatter, threshold comparison, and
+    the reproducibility hash. Timing values in the sample are specific to the
+    machine that generated it; error values and the digest are reproducible.</p>
+    <div class="callout">
+      <h3>What the report answers</h3>
+      <ul>
+        <li>Does an implementation meet its declared error budget?</li>
+        <li>Where is its worst reduced or full absolute error?</li>
+        <li>How many non-near-one samples land at 0, 1, 2, or more ULPs?</li>
+        <li>Did a numerical change alter the error evidence?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-heading">
+    <h2 id="limits-heading">Scope and limitations</h2>
+    <p>This is a benchmark, not a libm replacement. It does not reproduce Intel
+    8087 microcode, claim bit-identical agreement with hardware, implement
+    exponential or trigonometric functions, or optimize for SIMD, JIT, or GPUs.
+    CORDIC and table results are single doubles; near-one ULP distance is
+    reported but is intentionally not a primary criterion because the value
+    itself approaches zero.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Log Accuracy Lab 1.0.0 · MIT license · offline by design · no trackers</p>
+</footer>
+</body>
+</html>

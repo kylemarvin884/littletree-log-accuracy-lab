@@ -1,0 +1,168 @@
+{
+  "id": "p-mxfwtvjp-14dbae",
+  "slug": "log-accuracy-lab",
+  "title": "Log Accuracy Lab：对数算法精度与速度基准台",
+  "status": "planned",
+  "created_at": "2026-12-09T09:12:41.461Z",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "bot_version": "1.0.0",
+  "trend": {
+    "key": "c-13a51a2875",
+    "title": "The Intel 8087 chip: logarithm algorithms",
+    "score": 0.7563,
+    "sources": [
+      "hackernews"
+    ],
+    "reasons": [
+      "高权重来源",
+      "榜单第 1 位",
+      "24 小时内更新"
+    ],
+    "scoreBreakdown": {
+      "source": 0.938,
+      "rank": 1,
+      "freshness": 1,
+      "diversity": 0,
+      "buildable": 0,
+      "junkPenalty": 0
+    },
+    "memberCount": 2,
+    "evidence": [
+      {
+        "source": "newsnow",
+        "sourceId": "hackernews",
+        "title": "The Intel 8087 chip: logarithm algorithms",
+        "url": "https://news.ycombinator.com/item?id=50819142",
+        "rank": 1
+      },
+      {
+        "source": "hackernews",
+        "sourceId": "hackernews",
+        "title": "The Intel 8087 chip: logarithm algorithms",
+        "url": "http://www.righto.com/2026/12/intel-8087-logarithm-microcode.html",
+        "rank": 4
+      }
+    ],
+    "items": [
+      {
+        "source": "newsnow",
+        "sourceId": "hackernews",
+        "title": "The Intel 8087 chip: logarithm algorithms",
+        "url": "https://news.ycombinator.com/item?id=50819142",
+        "rank": 1,
+        "fetchedAt": "2026-12-09T09:12:21.126Z",
+        "meta": {
+          "updatedTime": 1796806159415,
+          "status": "cache",
+          "sourceName": "hackernews"
+        },
+        "clusterKey": "c-13a51a2875",
+        "score": 0.7563
+      },
+      {
+        "source": "hackernews",
+        "sourceId": "hackernews",
+        "title": "The Intel 8087 chip: logarithm algorithms",
+        "url": "http://www.righto.com/2026/12/intel-8087-logarithm-microcode.html",
+        "rank": 4,
+        "fetchedAt": "2026-12-09T09:12:20.175Z",
+        "meta": {
+          "score": 49,
+          "comments": 10,
+          "by": "signa11",
+          "hnId": 50819142,
+          "updatedTime": 1796797727000
+        },
+        "clusterKey": "c-13a51a2875",
+        "score": 0.7563
+      }
+    ]
+  },
+  "plan": {
+    "slug": "log-accuracy-lab",
+    "trend_key": "c-13a51a2875",
+    "title": "Log Accuracy Lab：对数算法精度与速度基准台",
+    "summary": "一个只依赖 Python 标准库的离线基准台，用高精度 Decimal 参考值衡量三种 log2 实现（atanh 级数、乘法型 CORDIC、256 项查表插值）的绝对误差、ULP 误差与耗时，输出可哈希比对的 JSON 和自包含 HTML 报告。它面向手写或移植数学函数的开发者，几十秒内即可得到可复现的误差证据，而不是靠几个好看的输入猜测精度。",
+    "why_now": "Hacker News 上 Intel 8087 对数算法一文进入榜单第 1 位并保持 24 小时内更新，说明“一行 log 背后有多少归约、查表与舍入陷阱”重新成为开发者关注点；把它抽象成一个可离线运行的精度基准工具，比复述文章更有长期价值。候选 1（Anneal/Lean 4 验证 Rust）因近期项目已包含同名项目而排除，避免重复建设。",
+    "problem": "开发者手写或移植 log2 时缺少统一、可复现的误差证据：少量手选输入无法说明最坏情况，相对误差在 x 接近 1 时失真，不同算法之间也没有同一套输入与指标可比较，误差与速度往往被分开评估。",
+    "audience": "实现或移植嵌入式数学库、系统数学函数、教学示例与定点/浮点内核原型的开发者，以及需要可复现浮点实验材料的教师和学生。",
+    "value": "用同一套确定性输入、同一个高精度参考和同一份报告，给出三种算法的最坏绝对误差、分桶 ULP 误差与同机耗时；成功信号是使用者能在几十秒内判断某个实现是否满足自己的精度预算，并把 JSON 报告存档用于回归比对。",
+    "project_type": "cli",
+    "language": "Python",
+    "stack": [
+      "Python 3.11+",
+      "标准库 decimal（高精度参考值）",
+      "标准库 argparse / json / statistics",
+      "内联 SVG 静态报告（无前端框架）",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "evidence": [
+      {
+        "claim": "The Intel 8087 chip: logarithm algorithms 在 Hacker News 位列榜单第 1，并在 24 小时内更新。",
+        "source_title": "The Intel 8087 chip: logarithm algorithms",
+        "source_url": "https://news.ycombinator.com/item?id=50819142"
+      },
+      {
+        "claim": "该主题存在一篇同名的技术文章，讨论 Intel 8087 的对数算法。",
+        "source_title": "The Intel 8087 chip: logarithm algorithms",
+        "source_url": "http://www.righto.com/2026/12/intel-8087-logarithm-microcode.html"
+      }
+    ],
+    "scope": {
+      "in": [
+        "三种 log2 实现：atanh 级数、乘法型 CORDIC、256 项查表线性插值",
+        "Decimal 高精度参考值与正确舍入 double 对照",
+        "绝对误差、相对误差、IEEE-754 位模式 ULP 距离及 near_one 分桶",
+        "按算法误差机制选择主判据，阈值在实现前集中声明",
+        "确定性输入套件：edge、per-exponent、固定种子 random",
+        "CLI 输出 JSON、退出码阈值判定、自包含 HTML/SVG 报告",
+        "pytest 测试、GitHub Actions、README 与 LICENSE"
+      ],
+      "out": [
+        "不复刻 8087 微码，不声称与 Intel 硬件或任何 libm 位级一致",
+        "不实现 exp、三角函数或完整数学库，不作为 libm 替代品",
+        "不做 SIMD、JIT、GPU 优化",
+        "不提供 Web 服务、账号、数据库或在线 API",
+        "不把平台自带 math.log2 当作正确值，仅作平台相关基线"
+      ]
+    },
+    "features": [
+      "三种可独立调用的 log2 算法实现，共享 frexp 指数归约",
+      "Decimal 高精度参考值生成与正确舍入对照",
+      "绝对误差、ULP 误差与 near_one 分桶统计，含边界与次正规数用例",
+      "按算法误差机制选择主判据，并在报告中给出理由与阈值对照",
+      "确定性输入套件与可哈希比对的 JSON 结果",
+      "单文件离线 HTML 报告，内联 SVG 直方图与算法对比表，附带同机 ns/call 耗时"
+    ],
+    "success_criteria": [
+      "python -m pytest 全绿，覆盖参考实现已知值、ULP 工具构造样例、三种算法的有限性与单调性。",
+      "python -m loglab run --suite edge 退出码为 0，JSON 含每个算法的 count、worst_abs_error、worst_ulp、near_one_worst_abs_error；series 在非 near_one 桶 worst_ulp ≤ 8 且 near_one_worst_abs_error ≤ 1e-15，cordic 的 worst_abs_error ≤ 1e-15，table 的 worst_abs_error ≤ 4e-6。",
+      "同一 random 种子与 --limit 连续运行两次，误差部分 JSON 完全一致。",
+      "生成的 report.html 不含 http:// 或 https:// 资源引用，断网打开可见直方图、分桶表与阈值对照。",
+      "干净检出后按 README 三条命令可完成一次完整报告生成，无需密钥或网络。"
+    ],
+    "site": {
+      "needed": true,
+      "kind": "static",
+      "notes": "报告由 CLI 在本地生成单文件 HTML，内联 CSS 与 SVG，无外部脚本、字体或 CDN，可直接用 file:// 打开。"
+    },
+    "risks": [
+      "Decimal.ln() 在高精度下较慢，大样本会拖长时间：参考值缓存、默认样本数千级、--limit 可调，误差与耗时分离测量。",
+      "x 接近 1 时 log2 趋近 0，绝对误差会放大成巨大 ULP：单独 near_one 桶并以绝对误差评估，README 与测试写明约定。",
+      "常量和型方法（CORDIC/查表）在小值处天然丢掉 ULP 精度，统一阈值不可达：阈值按算法机制预先声明，报告并列展示绝对误差与 ULP。",
+      "极端指数与次正规数可能暴露归约错误：edge 套件固定覆盖，运行时断言结果有限且随输入单调。",
+      "平台 libm 存在微小差异：自研算法只用四则运算与 math.frexp，基线标注平台相关且不参与阈值。",
+      "报告体积随样本增长：SVG 只画分桶统计与抽样散点，逐点数据仅进 JSON 并可限制样本量。"
+    ],
+    "review_focus": [
+      "ULP 计算与 near_one 分桶的定义是否自洽，阈值是否在实现前声明且与算法实际能力匹配而非事后放宽",
+      "参考值是否真正独立于被测实现，Decimal 精度与正确舍入流程是否正确",
+      "CORDIC 与查表实现是否存在未覆盖的边界（次正规数、2 的幂、最大有限值）",
+      "HTML 报告是否完全离线、JSON 是否可复现，测试是否覆盖声称的验收标准"
+    ],
+    "license": "MIT",
+    "planned_at": "2026-12-09T09:16:14.461Z",
+    "readme_excerpt": "# Log Accuracy Lab\n\n**Offline log2 accuracy and speed benchmark: three implementations, one\nhigh-precision reference, reproducible evidence.**  \n对数算法精度与速度基准台\n\nLog Accuracy Lab measures an atanh series, a multiplicative CORDIC, and a\n256-interval table interpolation on the same deterministic inputs. It reports\nabsolute error, correctly-rounded-double ULP distance, near-one behavior, and\nsame-machine nanoseconds per call, then emits archivable JSON and a\nself-contained HTML report.\n\n## Why it exists\n\nHand-written or ported `log2` code is usually validated on a handful of\nfriendly inputs. That does not show the worst case, and relative error becomes\nmisleading as `x` approaches 1. Different algorithms are also rarely compared\non the same inputs with the same high-precision reference and the same report.\nThis tool fixes the inputs, the reference, the metrics, and the thresholds so a\nregression can be detected by comparing a hash instead of eyeballing a plot.\n\nThe project is deliberately **not** a libm replacement, a reproduction of Intel\n8087 microcode, or a claim of bit-identical agreement with any hardware or\nplatform math library.\n\n## Implementations\n\n| Name | Method | Notes |\n|---|---|---|\n| `series` | Centered atanh power series | Recentered into `[1/sqrt(2), sqrt(2)]`; 18 terms; shift folded into the exponent to avoid cancellation near 1. |\n| `cordic` | Signed plus-factor multiplicative CORDIC | 52 factors; double-double running value and constant sum; short atanh residual correction. |\n| `table` | 256-interval table with linear interpolation | Table built at import from the Decimal reference, not from `math.log2`. |\n\nAll three use exact `math.frexp` power-of-two reduction, accept only finite\npositive doubles, and use only arithmetic plus `math.frexp` / `math.ldexp` in\ntheir kernels. `math.log2` is never treated as truth.\n\n## Features\n\n- Three independent `log2` implementations with a shared exact exponent split.\n- 60-significant-digit `decimal.Decimal` reference and correctly rounded double.\n- Reduced absolute error, full absolute error, relative error, ordered-bit\n  IEEE-754 ULP distance, and near-one bucketing.\n- Primary criterion chosen from each algorithm's actual error mechanism, with\n  thresholds declared in `loglab/thresholds.py` before implementation.\n- Deterministic suites: `edge`, `per-exponent` (2,098 exponents), and fixed-seed\n  `random` with near-one coverage.\n- JSON with per-sample evidence and a canonical SHA-256 error digest.\n- One-file offline HTML report with inline CSS, histogram SVG, and a sampled\n  error-versus-magnitude scatter.\n- Exit code reflects threshold status, making the CLI usable in CI.\n- Standard-library runtime only; `pytest` is the sole development dependency.\n- Static project/sample site under `site/` with relative assets.\n\n## Requirements\n\n- Python 3.11 or newer.\n- No runtime dependencies, no network access, no secrets.\n\n## Install\n\nFrom a clean checkout:\n\n```bash\npython -m pip install -e .\n```\n\nWith the test dependency:\n\n```bash\npython -m pip install -e \".[dev]\"\n```\n\n## Quickstart\n\nThree commands to install, test, and produce a complete report:\n\n```bash\npython -m pip install -e \".[dev]\"\npython -m pytest\npython -m loglab run --suite random --limit 2000 --json results.json --html report.html\n```\n\nOpen `report.html` directly from the filesystem. It contains no external\nstylesheets, scripts, fonts, images, or trackers.\n\nA fast edge-only run:\n\n```bash\npython -m loglab run --suite edge\n```\n\nThis prints the full JSON document to stdout and exits `0` when all selected\ncriteria pass. To skip timing and compare only error evidence:\n\n```bash\npython -m loglab run --suite edge --bench-repeats 0\n```\n\n## Usage\n\n```text\npython -m loglab run [options]\n\n--suite {edge,per-exponent,random}   input suite (default: edge)\n--algorithm NAME                     series, cordic, or table; repeatable\n--limit N                            random samples (default: 2000)\n--seed N                             random seed (default: 20261209)\n--json PATH                          write the full JSON document\n--html PATH                          write the self-contained HTML report\n--bench-repeats N                    timing repetitions; 0 disables timing\n--quiet                              suppress the stdout summary with --json\n```\n\nExamples:\n\n```bash\n# Full exponent sweep, archived with a report\npython -m loglab run --suite per-exponent --json sweep.json --html sweep.html\n\n# Reproducible random run; errors can be compared by errors_sha256\npython -m loglab run --suite random --limit 5000 --seed 20261209 \\\n  --json random.json --html random.html\n\n# Only one implementation, no timing\npython -m loglab run --suite edge --algorithm series --bench-repeats 0\n```\n\nInstalled console script (after `pip install -e .`):\n\n```bash\nloglab run --suite edge --html report.html\n```\n\n## Configuration\n\nThere is no configuration file, environment variable, database, or account.\nAll configuration is command-line flags:\n\n| Option | Default | Meaning |\n|---|---|---|\n| `--suite` | `edge` | `edge`, `per-exponent`, or `random` |\n| `--algorithm` | all three | Repeat to select `series`, `cordic`, and/or `table` |\n| `--limit` | `2000` | Random-suite sample count |\n| `--seed` | `20261209` | Random-suite seed |\n| `--json PATH` | stdout | Write the full result document |\n| `--html PATH` | none | Write the self-contained report |\n| `--bench-repeats` | `3` | Timing repetitions; `0` disables timing |\n| `--quiet` | off | Suppress the stdout summary when `--json` is used |\n\nThe reference precision and declared thresholds are source constants rather\nthan runtime options so archived results remain comparable. See\n`loglab/reference.py` and `loglab/thresholds.py`.\n\n### Exit codes\n\n| Code | Meaning |\n|---|---|\n| `0` | Every selected criterion passed and validation succeeded. |\n| `1` | At least one declared criterion failed. A report/JSON is still produced. |\n| `2` | Invalid arguments, invalid input, write failure, or internal "
+  }
+}
