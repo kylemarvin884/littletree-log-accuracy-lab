@@ -4,7 +4,7 @@
 
 - 项目 ID：`p-mxfwtvjp-14dbae`
 - 状态：**已发布**
-- 生成时间：2026-12-09 10:53:18 UTC
+- 生成时间：2026-12-09 10:53:39 UTC
 - 模型：`opencode-go/deepseek-v4.1-flash`（全程锁定，无其他模型）
 - 项目类型：cli / Python
 - 本地目录：`projects/2026-12-09-log-accuracy-lab`
@@ -136,9 +136,9 @@ python -m pip install -e .
 
 ## 发布信息
 
-- GitHub 仓库：—
-- Release：—
-- GitHub Pages：—
+- GitHub 仓库：https://github.com/kylemarvin884/littletree-log-accuracy-lab
+- Release：https://github.com/kylemarvin884/littletree-log-accuracy-lab/releases/tag/v1.0.0
+- GitHub Pages：https://kylemarvin884.github.io/littletree-log-accuracy-lab/
 - Cloudflare Pages：—
 - 版本：`v1.0.0`
 - 可见性：`public`
